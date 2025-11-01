@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Question {{ qid + 1 }}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: linear-gradient(to right, #fff3e0, #ffe0b2); }
+    .card { background-color: #ffffffdd; }
+    .form-check:hover { background-color: #fff8e1; border-radius: 5px; }
+  </style>
+</head>
+<body class="container mt-5">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="{{ url_for('home') }}">🧠 AI Quiz</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('start_quiz') }}">Upload</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('dashboard') }}">Dashboard</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  <h4 class="text-warning mb-3">Question {{ qid + 1 }} of {{ total }}</h4>
+  <form method="POST">
+    <div class="card mb-3 shadow">
+      <div class="card-body">
+        <h5 class="card-title text-dark">{{ question.question }}</h5>
+        {% for opt in question.options %}
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="answer" value="{{ opt[0] }}" {% if selected == opt[0] %}checked{% endif %} required>
+            <label class="form-check-label">{{ opt }}</label>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="d-flex justify-content-between">
+      {% if qid > 0 %}
+        <button type="submit" name="prev" class="btn btn-outline-secondary">⬅ Previous</button>
+      {% endif %}
+      {% if qid < total - 1 %}
+        <button type="submit" name="next" class="btn btn-primary">Next ➡</button>
+      {% else %}
+        <button type="submit" name="submit" class="btn btn-success">✅ Submit Quiz</button>
+      {% endif %}
+    </div>
+  </form>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: linear-gradient(to right, #f3e5f5, #e1bee7); }
+    .list-group-item { font-weight: bold; background-color: #ffffffcc; }
+  </style>
+</head>
+<body class="container mt-5">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="{{ url_for('home') }}">🧠 AI Quiz</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('start_quiz') }}">Upload</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('dashboard') }}">Dashboard</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  <h2 class="text-center text-purple fw-bold mb-4">📊 Dashboard</h2>
+  {% if history %}
+    <ul class="list-group shadow">
+      {% for score in history %}
+        <li class="list-group-item">Score: {{ score }}/10</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="text-muted">No quiz history yet.</p>
+  {% endif %}
+</body>
+</html>
